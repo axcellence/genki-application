@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Axl Crawford → Genki · Lead Web Engineer</title>
+<style>
+  :root {
+    --bg: #0d1410;
+    --bg-soft: #121d16;
+    --card: #16241b;
+    --card-2: #1b2d21;
+    --line: #253a2c;
+    --green: #36d07f;
+    --green-soft: #6fe3a8;
+    --green-dim: #1f7a4d;
+    --text: #e8f3ec;
+    --muted: #9fb6a8;
+    --faint: #6f8678;
+    --warn: #ffd166;
+    --radius: 16px;
+    --maxw: 860px;
+    font-feature-settings: "ss01";
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: radial-gradient(1200px 600px at 80% -10%, #15331f 0%, var(--bg) 55%) fixed;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 0 20px 90px;
+  }
+  .wrap { max-width: var(--maxw); margin: 0 auto; }
+
+  /* HERO */
+  header { padding: 90px 0 30px; }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--green-soft); font-weight: 600;
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 6px 14px; background: var(--bg-soft);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+    box-shadow: 0 0 0 0 rgba(54,208,127,.6); animation: pulse 2.4s infinite; }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(54,208,127,.5);} 70% { box-shadow: 0 0 0 10px rgba(54,208,127,0);} 100%{box-shadow:0 0 0 0 rgba(54,208,127,0);}
+  }
+  h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.05; letter-spacing: -.02em;
+    margin: 22px 0 16px; font-weight: 700; }
+  h1 .hl { color: var(--green); }
+  .sub { font-size: clamp(17px, 2.4vw, 20px); color: var(--muted); max-width: 640px; }
+  .meta { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { font-size: 13.5px; color: var(--text); background: var(--card);
+    border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; }
+  .chip b { color: var(--green-soft); font-weight: 600; }
+
+  section { margin-top: 64px; }
+  .eyebrow { font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--faint); font-weight: 600; margin-bottom: 14px; }
+  h2 { font-size: clamp(24px, 4vw, 32px); letter-spacing: -.01em; margin-bottom: 8px; }
+  .lead { color: var(--muted); max-width: 640px; margin-bottom: 26px; }
+
+  /* SPEC CHECKLIST */
+  .req { border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--card); margin-bottom: 12px; overflow: hidden;
+    transition: border-color .2s, background .2s; }
+  .req:hover { border-color: var(--green-dim); }
+  .req summary { list-style: none; cursor: pointer; padding: 18px 20px;
+    display: flex; align-items: center; gap: 14px; user-select: none; }
+  .req summary::-webkit-details-marker { display: none; }
+  .tick { flex: none; width: 26px; height: 26px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 14px; font-weight: 700;
+    background: rgba(54,208,127,.14); color: var(--green); border: 1px solid var(--green-dim); }
+  .tick.partial { background: rgba(255,209,102,.12); color: var(--warn); border-color: #6b5a22; }
+  .req .q { font-weight: 600; font-size: 16px; flex: 1; }
+  .req .caret { color: var(--faint); transition: transform .2s; font-size: 13px; }
+  .req[open] .caret { transform: rotate(90deg); }
+  .req .body { padding: 0 20px 20px 60px; color: var(--muted); font-size: 15px; }
+  .req .body strong { color: var(--text); font-weight: 600; }
+
+  /* TOOLING */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 620px){ .grid { grid-template-columns: 1fr; } }
+  .tool { border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--card); padding: 20px; }
+  .tool h3 { font-size: 16px; margin-bottom: 6px; color: var(--green-soft); }
+  .tool p { font-size: 14.5px; color: var(--muted); }
+
+  /* SLIDER DEMO */
+  .demo { border: 1px solid var(--line); border-radius: var(--radius);
+    background: linear-gradient(180deg, var(--card-2), var(--card)); padding: 26px 24px; }
+  .demo .row { display: flex; justify-content: space-between; font-size: 13px;
+    color: var(--faint); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px; }
+  input[type=range]{ -webkit-appearance:none; width:100%; height:6px; border-radius:999px;
+    background: linear-gradient(90deg, var(--green) var(--p,50%), #24382b var(--p,50%)); outline:none; }
+  input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; width:22px; height:22px;
+    border-radius:50%; background:var(--green-soft); border:3px solid #0d1410; cursor:pointer;
+    box-shadow:0 2px 10px rgba(0,0,0,.4); }
+  .demo .out { margin-top: 18px; font-size: 15px; color: var(--text); min-height: 48px; }
+  .demo .out b { color: var(--green); }
+
+  /* STACK */
+  .stack { display: flex; flex-wrap: wrap; gap: 9px; }
+  .stack span { font-size: 13.5px; padding: 7px 12px; border-radius: 8px;
+    background: var(--card); border: 1px solid var(--line); }
+  .stack span.match { border-color: var(--green-dim); color: var(--green-soft); }
+  .stack span.match::before { content: "✓ "; color: var(--green); }
+
+  /* CTA */
+  .cta { margin-top: 64px; border: 1px solid var(--green-dim); border-radius: 20px;
+    background: linear-gradient(160deg, #16321f, #102217); padding: 36px 30px; text-align: center; }
+  .cta h2 { margin-bottom: 10px; }
+  .cta p { color: var(--muted); margin-bottom: 22px; }
+  .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 22px;
+    border-radius: 999px; transition: transform .15s, background .2s; }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--green); color: #06150c; }
+  .btn.primary:hover { background: var(--green-soft); }
+  .btn.ghost { border: 1px solid var(--line); color: var(--text); }
+  .btn.ghost:hover { border-color: var(--green-dim); }
+
+  footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line);
+    color: var(--faint); font-size: 13px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  footer b { color: var(--muted); font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="kicker"><span class="dot"></span> Application · Lead Web Engineer</span>
+    <h1>Hi Genki. I build carefully <span class="hl">and</span> ship fast.</h1>
+    <p class="sub">I'm Axl — a UK-based web engineer with 10+ years in production, a decade of pixel-perfect discipline, and a daily habit of building with AI agents. This page is my application. I vibe-coded it.</p>
+    <div class="meta">
+      <span class="chip"><b>10+ yrs</b> production web</span>
+      <span class="chip"><b>20+ markets</b> at Jaguar &amp; Land Rover</span>
+      <span class="chip"><b>Remote</b> · GMT±2</span>
+      <span class="chip"><b>Daily:</b> Claude Code · Codex · Cursor</span>
+    </div>
+  </header>
+
+  <section id="spec">
+    <div class="eyebrow">The spec, answered</div>
+    <h2>Your requirements → my evidence</h2>
+    <p class="lead">You wrote a precise job spec. Here's how I line up against it — tap any row.</p>
+
+    <details class="req" open>
+      <summary><span class="tick">✓</span><span class="q">Built &amp; shipped production web, static sites to complex SPAs</span><span class="caret">▶</span></summary>
+      <div class="body">A decade of it. Currently the global <strong>Jaguar &amp; Land Rover</strong> platforms — features deployed across 20+ markets for hundreds of thousands of users. Before that, hundreds of client sites across property, legal, hospitality and SaaS. I know where the problems hide in each because I've been the one fixing them.</div>
+    </details>
+
+    <details class="req">
+      <summary><span class="tick">✓</span><span class="q">Made major architectural bets &amp; stayed to learn if they were right</span><span class="caret">▶</span></summary>
+      <div class="body">Led a <strong>Gatsby → Next.js / Astro</strong> migration and replaced WordPress monoliths with React across a whole team. Stuck around long enough to live with both the wins and the trade-offs — which is the only way you actually learn architecture.</div>
+    </details>
+
+    <details class="req">
+      <summary><span class="tick">✓</span><span class="q">Use AI-agentic dev tools daily; know when to trust the output</span><span class="caret">▶</span></summary>
+      <div class="body"><strong>Claude Code, Codex and Cursor, every day.</strong> Mostly on my own projects — which is exactly why I've pushed them further than most locked-down enterprise setups allow. I steer the agents hard, and I've developed a real feel for when to trust output and when to absolutely not. I keep current because the frontier moves weekly.</div>
+    </details>
+
+    <details class="req">
+      <summary><span class="tick">✓</span><span class="q">Sharp eye for detail — pixel-perfect to clean, consistent code</span><span class="caret">▶</span></summary>
+      <div class="body">Building for luxury automotive brands means detail isn't a nice-to-have — a misaligned 2px is a brand defect. I designed reusable low-level components with full docs to keep quality consistent across multiple sprint teams.</div>
+    </details>
+
+    <details class="req">
+      <summary><span class="tick partial">~</span><span class="q">CI/CD, testing strategies &amp; developer tooling for teams</span><span class="caret">▶</span></summary>
+      <div class="body">As lead I introduced modern practices, testing (Jest/Vitest) and tooling that levelled up whole teams — and mentored several developers into senior roles. Owning <strong>cross-project pipelines and monorepo infrastructure</strong> as a first-class mandate is the step up I'm looking for, and the part of this role I'm most keen to build out properly.</div>
+    </details>
+
+    <details class="req">
+      <summary><span class="tick">✓</span><span class="q">Enable non-engineers to ship software, safely</span><span class="caret">▶</span></summary>
+      <div class="body">This is the bit I'm most excited about. The interesting problem isn't "let everyone commit" — it's the <strong>guardrails</strong>: standardised review, security and deployment that keep shipping safe as more people contribute. Get that foundation right and broad contribution becomes a multiplier instead of a liability. That's a systems problem, and systems are how I think.</div>
+    </details>
+  </section>
+
+  <section id="stack">
+    <div class="eyebrow">Stack fit</div>
+    <h2>Your tools are my tools</h2>
+    <p class="lead">Ticks are things I've shipped with in production.</p>
+    <div class="stack">
+      <span class="match">TypeScript</span>
+      <span class="match">React</span>
+      <span class="match">React Router</span>
+      <span class="match">Next.js</span>
+      <span class="match">Astro</span>
+      <span class="match">SCSS Modules</span>
+      <span class="match">Vite</span>
+      <span class="match">GraphQL</span>
+      <span class="match">Figma</span>
+      <span class="match">Claude Code</span>
+      <span>Cloudflare</span>
+      <span>Railway</span>
+    </div>
+    <p class="lead" style="margin-top:18px;font-size:14px;">Cloudflare &amp; Railway are new to me, but I've shipped on Vercel, Netlify and Docker — the concepts transfer in an afternoon.</p>
+  </section>
+
+  <section id="demo">
+    <div class="eyebrow">A small thing, done with care</div>
+    <h2>"Careful and fast" isn't a trade-off</h2>
+    <p class="lead">It's a dial you learn to read. Drag it.</p>
+    <div class="demo">
+      <div class="row"><span>Move fast 🐇</span><span>Build carefully 🛠️</span></div>
+      <input type="range" id="slider" min="0" max="100" value="55" />
+      <div class="out" id="out"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">How I work with agents</div>
+    <h2>Tools I steer daily</h2>
+    <div class="grid" style="margin-top:6px;">
+      <div class="tool"><h3>Claude Code</h3><p>My default for multi-file work and refactors — planning the change, then reviewing every diff before it lands.</p></div>
+      <div class="tool"><h3>Codex</h3><p>Fast iteration and exploring approaches. Great for "show me three ways to do this" before I commit.</p></div>
+      <div class="tool"><h3>Cursor</h3><p>In-editor flow for tight feedback loops, with the human firmly in the loop on anything that touches production.</p></div>
+      <div class="tool"><h3>The judgement</h3><p>The skill isn't the tool — it's knowing when output is gold and when it's confidently wrong. That only comes from shipping.</p></div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <h2>Let's talk 🌱</h2>
+    <p>I'd love to own the technical direction of Genki's web — and build the foundation for whoever joins next.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:axl@proteanlabs.co.uk">Email Axl</a>
+      <a class="btn ghost" href="https://linkedin.com/in/axlcrawford" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+
+  <footer>
+    <span><b>Axl Crawford</b> · Lead Web Engineer application for Genki</span>
+    <span id="footnote">Single file · no dependencies · vibe-coded</span>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var slider = document.getElementById('slider');
+    var out = document.getElementById('out');
+    function render() {
+      var v = +slider.value;
+      slider.style.setProperty('--p', v + '%');
+      var msg;
+      if (v < 20) msg = "All gas. Great for a spike or a throwaway prototype — but I wouldn't ship a payments flow like this.";
+      else if (v < 45) msg = "Fast and loose. Good for early exploration; I'd add tests before it touches real users.";
+      else if (v < 70) msg = "<b>My happy place.</b> Ship quickly, but with types, tests and a reviewed diff. Most product work lives here.";
+      else if (v < 88) msg = "Deliberate. The right setting for auth, billing, and anything where a regression costs trust.";
+      else msg = "Fort Knox. Reserved for security-critical paths — over-applied everywhere, it just becomes slow.";
+      out.innerHTML = msg;
+    }
+    slider.addEventListener('input', render);
+    render();
+
+    // tiny easter egg for whoever opens the console
+    console.log('%c👋 Hi Genki — thanks for opening the console. Built carefully, shipped fast. — Axl', 'color:#36d07f;font-size:13px;');
+  })();
+</script>
+</body>
+</html>
