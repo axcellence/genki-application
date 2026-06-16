@@ -2,7 +2,7 @@
 
 A vibe-coded job application, for the [Genki](https://genki.world) Lead Web Engineer role.
 
-**Live:** https://axlcrawford.github.io/genki-application/ <!-- update if your repo/username differs -->
+**Live:** https://axcellence.github.io/genki-application/
 
 The brief invited "a vibe-coded job application, or whatever expresses your experience best." So rather than describe how I build with AI agents, I built something. This page *is* the application.
 
@@ -24,7 +24,7 @@ Drafted and iterated with the agentic tools I use daily — Claude Code, Codex a
 ## Run it locally
 
 ```bash
-git clone https://github.com/axlcrawford/genki-application.git
+git clone https://github.com/axcellence/genki-application.git
 cd genki-application
 open index.html      # or just double-click it
 ```
