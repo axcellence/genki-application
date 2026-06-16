@@ -256,6 +256,39 @@
     slider.addEventListener('input', render);
     render();
 
+    var mobileSpec = window.matchMedia('(max-width: 620px)');
+    var reqs = Array.prototype.slice.call(document.querySelectorAll('#spec .req'));
+
+    function keepOnlyOneOpen(current) {
+      if (!mobileSpec.matches || !current.open) return;
+      reqs.forEach(function (req) {
+        if (req !== current) req.open = false;
+      });
+    }
+
+    function enforceMobileDisclosureState() {
+      if (!mobileSpec.matches) return;
+      var hasOpenReq = false;
+      reqs.forEach(function (req) {
+        if (!req.open) return;
+        if (hasOpenReq) req.open = false;
+        hasOpenReq = true;
+      });
+    }
+
+    reqs.forEach(function (req) {
+      req.addEventListener('toggle', function () {
+        keepOnlyOneOpen(req);
+      });
+    });
+
+    if (mobileSpec.addEventListener) {
+      mobileSpec.addEventListener('change', enforceMobileDisclosureState);
+    } else {
+      mobileSpec.addListener(enforceMobileDisclosureState);
+    }
+    enforceMobileDisclosureState();
+
     // tiny easter egg for whoever opens the console
     console.log('%c👋 Hi Genki — thanks for opening the console. Built carefully, shipped fast. — Axl', 'color:#36d07f;font-size:13px;');
   })();
